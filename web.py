@@ -30,7 +30,7 @@ E = html.escape
 MONATE, LEITMOTIV = B.MONATE, B.LEITMOTIV
 
 # ---------- Inhalte ----------
-arts = [B.parse(p) for p in sorted(ROOT.glob("content/2026-*/*.md"))]
+arts = [B.parse(p, web=True) for p in sorted(ROOT.glob("content/2026-*/*.md"))]
 for a, p in zip(arts, sorted(ROOT.glob("content/2026-*/*.md"))): a["slug"] = p.stem
 seq = B.sequence(arts)
 

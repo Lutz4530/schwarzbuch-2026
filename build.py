@@ -27,7 +27,7 @@ def qr(url):
     b = io.BytesIO(); img.save(b)
     return re.sub(r'<\?xml.*?\?>', '', b.getvalue().decode())
 
-def parse(path):
+def parse(path, web=False):
     raw = Path(path).read_text()
     _, fm, body = raw.split("---", 2)
     meta = {}
@@ -36,7 +36,8 @@ def parse(path):
     meta["d"] = dt.date.fromisoformat(meta["date"])
     meta["paras"] = [p.strip() for p in body.strip().split("\n\n") if p.strip()]
     meta.setdefault("layout", "standard")
-    fit = int(meta.get("fit", 0) or 0)                 # Einpassung gegen fast leere Restseiten
+    fit = int(meta.get("fit", 0) or 0)                 # Einpassung gegen fast leere Restseiten (nur Buch)
+    if web: fit = 0                                    # Website: Bild und Zitat immer zeigen
     if fit >= 1: meta.pop("quote", None)
     if fit >= 3 and meta["layout"] == "standard": meta.pop("image", None)
     meta["fit"] = fit
