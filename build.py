@@ -36,6 +36,10 @@ def parse(path):
     meta["d"] = dt.date.fromisoformat(meta["date"])
     meta["paras"] = [p.strip() for p in body.strip().split("\n\n") if p.strip()]
     meta.setdefault("layout", "standard")
+    fit = int(meta.get("fit", 0) or 0)                 # Einpassung gegen fast leere Restseiten
+    if fit >= 1: meta.pop("quote", None)
+    if fit >= 3 and meta["layout"] == "standard": meta.pop("image", None)
+    meta["fit"] = fit
     return meta
 
 def body_html(a, quote_after=3, endbox=True):
@@ -59,6 +63,7 @@ def figure(a):
     from PIL import Image
     px = Image.open(ROOT/"assets/bilder"/a["image"]).width
     maxmm = px / 250 * 25.4
+    if a.get("fit", 0) >= 2: maxmm = min(maxmm, 55)
     if maxmm < 60: print(f"WARNUNG: Bild {a['image']} nur {maxmm:.0f} mm druckfähig")
     cap = E(a.get("image_caption", "")); cr = E(a.get("image_credit", ""))
     return (f'<figure class="fig"><img src="assets/bilder/{a["image"]}" style="max-width:{maxmm:.1f}mm">'
@@ -121,11 +126,12 @@ def vorwort(key):
 def sequence(arts):
     """Ganzes Jahr laut Artikelliste. Gebaute Artikel (content/) ersetzen ihren Listeneintrag, alle anderen werden Platzhalter."""
     import json
-    built = {(a["d"].isoformat(), norm(a["medium"])[:5]): a for a in arts}
+    bynr = {int(a["nr"]): a for a in arts if a.get("nr")}
+    built = {(a["d"].isoformat(), norm(a["medium"])[:5]): a for a in arts if not a.get("nr")}
     seq = []
     for k, r in enumerate(json.loads((ROOT/"artikelliste.json").read_text())):
         d = dt.date.fromisoformat(r["date"])
-        a = built.pop((r["date"], norm(r["medium"])[:5]), None)
+        a = bynr.pop(k, None) or built.pop((r["date"], norm(r["medium"])[:5]), None)
         if a is None:
             a = {"d": d, "medium": r["medium"], "title": r["title"], "url": r.get("url",""), "layout": "platzhalter", "date_label": r.get("date_label")}
         seq.append(a)
@@ -191,7 +197,11 @@ def art_bild(a, i):
 def art_standard(a, i):
     return f'''<section class="flow std" id="a{i}"><span class="mk">@@A{i}@@</span>
 {medlogo(a)}
-<div class="h1">{E(a["title"])}</div><div class="intro">{E(a["teaser"])}</div>{meta_html(a)}{body_html(a)}</section>'''
+<div class="h1">{E(a["title"])}</div><div class="intro">{E(a["teaser"])}</div>{meta_mini(a) if a.get("fit",0) >= 4 else meta_html(a)}{body_html(a, endbox=a.get("fit",0) < 4)}</section>'''
+
+def meta_mini(a):
+    """Kurze Artikel: Original-QR in der Meta-Zeile statt Link-Box am Ende (spart die Restseite)."""
+    return meta_html(a).replace("</div></div>", f'</div><div class="qmini"><div class="qr">{qr(a["url"])}</div><span>Original<br>scannen</span></div></div>', 1)
 
 def art_kompakt(a, i, pages):
     p = pages.get(f"A{i}", "")
@@ -205,6 +215,22 @@ def art_kompakt(a, i, pages):
 <div class="intro">{E(a["teaser"])}</div>{body_html(a, endbox=False)}</div>
 <div class="pn {side}">{p}</div></section>'''
 
+def runheads(seq):
+    """Kopfzeile je Artikel: außen Monat + Zähler im Monat, innen Artikeltitel (wie Webversion)."""
+    def css(t): return t.replace("\\", "").replace('"', "'")
+    out = []
+    for a in seq:
+        mon = [x for x in seq if x["d"].month == a["d"].month]
+        n = mon.index(a) + 1
+        t = re.sub(r"\s+", " ", a["title"]).strip("„“\" ")
+        if len(t) > 62: t = t[:60].rsplit(" ", 1)[0] + " …"
+        m = f'{MONATE[a["d"].month-1].upper()}  ·  {n} / {len(mon)}'
+        mb = 'font:500 6.5pt Outfit;color:var(--indigo);letter-spacing:.18em;vertical-align:bottom;padding-bottom:7mm'
+        tb = 'font:400 6.5pt Outfit;color:var(--grau);letter-spacing:.06em;vertical-align:bottom;padding-bottom:7mm'
+        out.append(f'@page p{a["i"]}:right{{@top-right{{content:"{css(m)}";{mb};text-align:right}} @top-left{{content:"{css(t)}";{tb};text-align:left}}}}'
+                   f'@page p{a["i"]}:left{{@top-left{{content:"{css(m)}";{mb};text-align:left}} @top-right{{content:"{css(t)}";{tb};text-align:right}}}}')
+    return "".join(out)
+
 def build_html(arts, pages):
     seq = sequence(arts)
     parts = [cover(), vorwort(VORWORT), toc(seq, pages)]
@@ -214,8 +240,10 @@ def build_html(arts, pages):
             cur = a["d"].month
             parts.append(chapter(cur, [x for x in seq if x["d"].month == cur]))
         i, lay = a["i"], a["layout"]
-        parts.append(art_feature(a, i) if lay == "feature" else art_bild(a, i) if lay == "bild"
-                     else art_platzhalter(a, i) if lay == "platzhalter" else art_standard(a, i))
+        h = (art_feature(a, i) if lay == "feature" else art_bild(a, i) if lay == "bild"
+             else art_platzhalter(a, i) if lay == "platzhalter" else art_standard(a, i))
+        parts.append(h.replace('<section class="flow', f'<section style="page:p{i}" class="flow'))
+    parts.append(f"<style>{runheads(seq)}</style>")
     parts.append(closing())
     return f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Schwarzbuch 2026</title><link rel="stylesheet" href="style.css"></head><body>{"".join(parts)}</body></html>'
 

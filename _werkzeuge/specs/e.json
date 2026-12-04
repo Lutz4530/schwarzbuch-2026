@@ -1,0 +1,12 @@
+{
+"61":{"au":"Jana Wilhelm","k":"Partnerschaft","b":"8,11,12,13,17","join":[13],"q":"Naturland soll Bioland nicht ersetzen, sondern das Sortiment unserer Eigenmarken ergänzen.","qb":"Lena Munk, Kaufland","img":"002-001.png","cap":"Kaufland setzt bei Bio-Eigenmarken künftig auch auf den Anbauverband Naturland"},
+"62":{"au":"Lebensmittel Praxis","k":"Ausbau in Halle","te":18,"sub":[[18,"^Großbäckerei BEITRAG TEILEN ",""]],"b":"23,24,25,26,27","h":[24],"img":"001-001.png","cap":"Erster Spatenstich für den Ausbau der Großbäckerei Bonback in Halle (Saale)"},
+"63":{"au":"Handelsblatt","k":"Datencenter","te":"Aufschwung Ost? In Mecklenburg-Vorpommern baut die Schwarz-Gruppe für einen Milliardenbetrag ein Großrechenzentrum.","b":"4,10,11,12,13,14,15,26,27,28,35","h":[13,27],"join":[10],"img":"001-000.png","cap":3},
+"64":{"t":"Stackit legt mit „Rise with SAP“ los","au":"Denise Klug","b":"8,9,10","img":"001-000.jpg","cap":"Spricht von einem großen Schritt nach vorn: Digits-Sales-Chef Bernie Wagner"},
+"65":{"t":"„In manchen Bereichen wird noch immer mit Mitteln wie Clipboards und Filzstift gearbeitet“","k":"Deutsche Wehrfähigkeit","au":"Thorsten Jungholt","te":6,
+ "b":"12,13,14,15,16,17,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48","join":[48],"sub":[[12,"^arald","Harald"]],"iv":"WELT|Mannheim","ivq":"WELT",
+ "img":"001-002.png","cap":"Wehrpflichtige von den Panzergrenadieren","cr":"picture-alliance/dpa/dpaweb/Frank May"},
+"66":{"au":"Sibylle Menzel","te":3,"sub":[[3,"^Deutschlandchef ",""]],"b":"9,10,11,12,13,14,15","h":[12,14],"img":"001-000.png","cap":"Ivan Chernev wird neuer Deutschlandchef von Kaufland","cr":"Kaufland"},
+"67":{"au":"FOCUS online","k":"Drei Cent Rabatt pro Liter","te":5,"b":"10,11,15,16,17","h":[15],"img":"001-002.png","cap":"Lidl-Plus-Nutzer erhalten an Shell-Tankstellen einen Rabatt"},
+"68":{"t":"„Ich weiß, wer Leistung abliefert“","k":"Interview","au":"Madeleine Nissen","te":5,"b":"7,8,9,10,11,12,13","qi":true,"img":"001-000.jpg","cap":"Susanne Marell, Bereichsvorständin Kommunikation und Nachhaltigkeit der Schwarz Gruppe"}
+}

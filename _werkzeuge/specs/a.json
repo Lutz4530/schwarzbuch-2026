@@ -1,0 +1,256 @@
+{
+"1": {
+"au": "Redaktion Supermarkt-Inside",
+"te": "Ein neues Kapitel für den Schwarz-Digits-Campus in Bad Friedrichshall: Die Inbetriebnahme steht unmittelbar bevor.",
+"b": "12,14,15,16,17,18,19,20,21,22,23,24,25",
+"h": [
+14
+],
+"sub": [
+[
+12,
+"^Corporate Affairs ",
+""
+],
+[
+17,
+"darstellen\\. Verkehr, Bauprojekte und Geduld gefragt",
+"darstellen.\n\n## Verkehr, Bauprojekte und Geduld gefragt"
+],
+[
+18,
+"^Foto & Bildrechte: Schwarz Corporate Affairs ",
+""
+],
+[
+21,
+"lassen\\. Haushaltskrise als größte Herausforderung",
+"lassen.\n\n## Haushaltskrise als größte Herausforderung"
+]
+]
+},
+"3": {
+"au": "Felix Schwarz",
+"k": "Lidl, Aldi und Co.",
+"te": "In einem europaweiten Vergleich zählen drei Ketten aus Deutschland zu den fünf nachhaltigsten. Aufatmen kann die Branche deswegen aber nicht.",
+"b": "10,12,13,14,16,17,18,19,20,22,23,24",
+"h": [
+13,
+17,
+19,
+23
+],
+"join": [
+16
+],
+"img": "001-000.png",
+"cap": "Mit Nachholbedarf: Rewe und Kaufland gehören zu den wenigen Supermärkten, die ihre Treibhausgasemissionen reduzieren konnten",
+"cr": "Huebner"
+},
+"5": {
+"au": "Maximilian Sachse",
+"k": "Aleph Alpha",
+"te": 8,
+"b": "9,11,12,14,18,19,22",
+"sub": [
+[
+12,
+"^Schwarz baut seinen Einfluss aus ",
+"## Schwarz baut seinen Einfluss aus\n\n"
+],
+[
+19,
+"^Schwarz-Umfeld verneint Übernahmeinteresse ",
+"## Schwarz-Umfeld verneint Übernahmeinteresse\n\n"
+]
+],
+"img": "001-000.png",
+"cap": "Hat andere Sorgen als Aleph Alpha: der Zulieferkonzern Bosch",
+"cr": "Anjou Vartmann"
+},
+"11": {
+"t": "Schwarz übernimmt Handelskette in Rumänien – was die Neckarsulmer planen",
+"k": "Handel",
+"au": "Heiko Fritze",
+"te": "Die Schwarz-Gruppe startet eine dritte Handelssparte: Die Neckarsulmer haben die Mehrheit an La Cocos in Rumänien übernommen. Anders als in allen früheren Fällen bleibt der Name bestehen.",
+"b": "14,15,16,17,18,22,23,24,25,27,28,29",
+"h": [
+17,
+24,
+28
+],
+"sub": [
+[
+15,
+"^(.*)$",
+"## \\1 Einzelhandel"
+],
+[
+16,
+"^Einzelhandel ",
+""
+]
+],
+"img": "003-005.png",
+"cap": 21
+},
+"12": {
+"au": "–",
+"k": "Cybersecurity",
+"te": "Die Falcon-Plattform von Security-Anbieter Crowdstrike wird auf Stackit verfügbar sein, der Cloud-Infrastruktur von Schwarz Digits. Die Partnerschaft zwischen dem US-Unternehmen und der IT-Sparte des Neckarsulmer Lidl-Konzerns zielt auf Unternehmen ab, die Wert legen auf digitale Souveränität und Datenhoheit.",
+"b": "14,15,16,17,18,19,20,21,22,23",
+"sub": [
+[
+14,
+"gegen eine strategische",
+"gaben eine strategische"
+],
+[
+17,
+"\\s*\"Premium-Technologiestandards im Bereich Cybersicherheit\"\\s*$",
+"\n\n## Premium-Technologiestandards im Bereich Cybersicherheit"
+],
+[
+20,
+"\\s*Unverzichtbare © Security eines US-Anbieters trifft auf EU-Gesetze\\s*$",
+"\n\n## Unverzichtbare Security eines US-Anbieters trifft auf EU-Gesetze"
+]
+],
+"img": "002-001.png",
+"cap": "Besiegeln die Technologiepartnerschaft: Christian Müller, Co-CEO von Schwarz Digits, Daniel Bernard, Chief Business Officer bei Crowdstrike, und Rolf Schumann, Co-CEO von Schwarz Digits",
+"cr": "Schwarz Digits"
+},
+"13": {
+"t": "Schwarz Digits will Europas Cloud-Riese werden",
+"k": "Digitale Souveränität",
+"au": "dpa",
+"te": "Die Digitalsparte der Schwarz Gruppe will sich als europäische Alternative zu Cloud-Computing-Marktführern wie Amazon Web Services und Microsoft Azure aufstellen.",
+"b": "6,7,17,18,19,20,23,24,25,26,28",
+"h": [
+17,
+19,
+23,
+25
+],
+"join": [
+7
+],
+"sub": [
+[
+7,
+"Cloud-ComputingMarktführern",
+"Cloud-Computing-Marktführern"
+]
+],
+"img": "001-000.png",
+"cap": 5
+},
+"14": {
+"t": "„Wir bauen die Region zu einem Leuchtturm aus“",
+"k": "Dieter Schwarz Stiftung",
+"au": "Kilian Kirchgeßner",
+"lay": "feature",
+"te": 2,
+"sub": [
+[
+2,
+"^Leuchtturm aus“ ",
+""
+],
+[
+2,
+" ?\\d{2}\\.\\d{2}\\.\\d{4}.*$",
+""
+]
+],
+"b": "5,8,10,13,17,19,24,28,30,32,36,37",
+"h": [
+36
+],
+"join": [
+8
+],
+"iv": "Gunther Friedl|Prof\\. Dr\\. Gunther Friedl|Friedl|Bärbel G\\. Renner|Bärbel Renner|Renner|Reinhold R\\. Geilsdörfer|Reinhold Geilsdörfer|Geilsdörfer",
+"img": "001-000.jpg",
+"cap": "Der Vorstand der Dieter Schwarz Stiftung: Gunther Friedl, Bärbel G. Renner und Reinhold R. Geilsdörfer",
+"cr": "Dieter Schwarz Stiftung"
+},
+"15": {
+"k": "Premiere im europäischen Fußball",
+"au": "Erik Peters",
+"lay": "feature",
+"te": 19,
+"b": "22,23,25,28",
+"sub": [
+[
+23,
+"^„Wir setzen einen Kontrapunkt zu Bratwurst und Bier“ ",
+"## „Wir setzen einen Kontrapunkt zu Bratwurst und Bier“\n\n"
+]
+],
+"img": "001-004.png",
+"cap": "Guy-Laurent Epstein (l.), Marketingdirektor der Uefa, mit Lidl-Kundenvorstand Jens Thiemer",
+"cr": "Kristian Skeie – UEFA",
+"q": "Wir setzen einen Kontrapunkt zu Bratwurst und Bier.",
+"qb": "Jens Thiemer, Chief Customer Officer Lidl International"
+},
+"16": {
+"k": "Mittelstand",
+"au": "Handelsblatt",
+"te": "Der Iran-Krieg bestärkt die Sorge um die Sicherheit deutscher Daten auf Cloudservern amerikanischer Konzerne. Wie resilient sind die Geschäftsmodelle von Mittelständlern?",
+"b": "4,6,9,10,11,24,27,29,30,31,33,34,35",
+"join": [
+6,
+11,
+30,
+33,
+35
+],
+"img": "001-000.png",
+"cap": 3
+},
+"17": {
+"k": "Rechenzentren",
+"au": "Lisa Ksienrzyk, Thomas Kuhn, Julian Heißler",
+"te": "Die Bundesregierung verabschiedet ihre Rechenzentrumsstrategie. Die Ziele sind ambitioniert – doch in Brandenburg zeigt sich, dass sie erreicht werden können.",
+"b": "6,9,13,17,18,19,20,27,28,33,34,37,39,42,43,44,47,55,62,63,64,67,70,78,79,89",
+"h": [
+17,
+28,
+43,
+63
+],
+"join": [
+9
+],
+"sub": [
+[
+79,
+"^GELINGT DER GROSSE WURF\\? ",
+"## Gelingt der große Wurf?\n\n"
+],
+[
+17,
+"^.*$",
+"Schwarz-Gruppe investiert Milliarden im Spreewald"
+],
+[
+28,
+"^.*$",
+"Hier sind Deutschlands IT-Knoten"
+],
+[
+43,
+"^.*$",
+"Kaum direkte Arbeitsplätze"
+],
+[
+63,
+"^.*$",
+"Knappe Wasserressourcen sorgen für Ärger"
+]
+],
+"img": "001-000.png",
+"cap": 5
+}
+}

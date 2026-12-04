@@ -1,0 +1,10 @@
+{
+"69":{"t":"Aleph Alpha und Cohere wollen „echter Konkurrent“ von OpenAI werden","k":"KI","au":"Luisa Bomke","te":"Der Übernahme-Deal der KI-Unternehmen ist beschlossene Sache: Aleph Alpha wird Teil von Cohere. Die Einigung steht auch für die neue strategische Allianz zwischen Deutschland und Kanada.",
+ "b":"5,11,12,13,19,20,21,28,29,30,31,32,33,34,41,43,49,50","h":[19,33],"join":[11,30,32],"img":"001-000.png","cap":4},
+"70":{"t":"Lidl lässt Lkw ohne Fahrer auf die Straße","k":"Autonomes Fahren","lay":"feature","au":"Lena Glöckner","te":12,"sub":[[12," ?Foto: Lidl.*$","."]],"b":"16,17,18,19,22,23","h":[18],"img":"001-004.jpg","cap":"Lidl und Einride bringen E-Lkw mit autonomer Fahrfunktion auf öffentliche Straßen","cr":"Lidl","q":"Lidl fährt der Lkw-Branche davon.","qb":"BILD"},
+"71":{"t":"Lidl führt Europas Wero im Onlineshop ein","au":"FOCUS online","te":12,"sub":[[12,"5GEuro","5-Euro"],[75,"5\\?Euro","5-Euro"]],"b":"22,23,24,25,33,34,35,36,37,38,42,43,44,45,46,47,48,49,52,53,54,55,56,57,58,60,61,62,63,64,65,66,67,68,70,71,72,73,75,76,77,78,79,81,82,83,92,93,94,95,96,97,99","h":[33,70,82]},
+"72":{"t":"Nächstes Rechenzentrum der Schwarz-Gruppe entsteht in Hamburg","k":"Künftige Stackit-Region","au":"Heilbronner Stimme","te":7,"b":"14,15,16,17,18,19,20,21,22","h":[15,17]},
+"73":{"au":"Peter Marwan","te":6,"sub":[[6,"SingleTenant","Single-Tenant"],[6,"USUnternehmens","US-Unternehmens"]],"b":"10,14,15,16,17,18,19,20,22","h":[15,17],"img":"002-001.png","cap":"Jonah Rosenboom (Snowflake), Bernd Wagner (Schwarz Digits) und Florian Schewior (Celonis) nach Bekanntgabe der Zusammenarbeit"},
+"74":{"t":"„Wir müssen imstande sein, diese Systeme wenn nötig zu stoppen“","k":"Wildberger über KI","au":"Anna Sophie Kühne","te":8,"sub":[[8," ?Zur App$",""]],"b":"9,12,13,14,17,18,19,20,21,22,29","h":[13,18],"img":"001-000.png","cap":"Karsten Wildberger ist Bundesdigitalminister (CDU)","cr":"AFP"},
+"75":{"au":"Ashley Armstrong, Aaron Kirchfeld","te":2,"b":"10,11,12","img":"001-000.png","cap":3}
+}

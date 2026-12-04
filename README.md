@@ -6,6 +6,7 @@ Buch (A4-PDF) und Website aus denselben Inhalten.
 - `content/2026-MM/*.md` – ein Artikel pro Datei (Frontmatter siehe Projektnotizen)
 - `artikelliste.json` – alle 104 Artikel aus der Excel-Artikelsammlung
 - `build.py` – Buch (A4-PDF), `praesentation.py` – Kurzauszug
+- `_werkzeuge/` – Artikel-Extraktion und -Aufbereitung (extract2.sh, prep.py, asm.py, fit.py …)
 - `web.py` + `websrc/` – Website-Generator
 - `site/` – **gebaute Online-Version** (schlank, ohne PDFs) → wird automatisch deployt
 - `.github/workflows/deploy.yml` – FTP-Upload von `site/` bei jedem Push auf `main`

@@ -1,0 +1,12 @@
+{
+"96":{"t":"Eine neue KI- und Cloud-Plattform für Europa","k":"Digitale Souveränität","au":"Alexandra Föderl-Schmid","te":"Das französische Unternehmen Bull und der deutsche IT-Spezialist Schwarz Digits wollen eine Alternative zu US-Anbietern schaffen. Wird Europa so unabhängiger von den USA?","b":"28,31,32,33,36","h":[32],"img":"001-000.png","cap":"Server in einem Rechenzentrum (Symbolbild)"},
+"97":{"au":"Peter Marwan","te":6,"sub":[[6,"KIund","KI- und"],[16,"^.*$","## „Deutsch-französische Grundlage für KI in Unternehmen“"],[17,"^Unternehmen” ",""]],"b":"10,11,12,13,14,15,16,17","h":[11]},
+"98":{"au":"Heilbronner Stimme","k":"Verleihung in Stuttgart","te":6,"sub":[[6," von [^.]*$",""]],"b":"13,14,16,17,18,19,21","img":"003-007.png","cap":20},
+"99":{"au":"Manfred Stockburger","b":"8,9,10,11","img":"001-000.jpg","cap":"Der Marmeladenhersteller Göbber heißt nun Bon Sweet"},
+"100":{"au":"Lidl (Pressemitteilung via Finanznachrichten)","sub":[[8,"^.*?\\) Bad Wimpfen","Bad Wimpfen"]],"b":"8,9,10,11,12,13"},
+"101":{"t":"„Größe kann auch anfällig machen“","k":"Interview mit Gerd Chrzanowski","lay":"feature","au":"Thomas Tuma","te":"Dieser Mann hat Abermilliarden von Euro und ein Ziel: eine unabhängige deutsche Wirtschaft, die Europa neue Souveränität verschafft.","sub":[[7,"^ennen","Kennen"]],
+ "b":"7,10,11,12,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41,42,45,46,47,48,49,52,53,54,55,56,57,58,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,104,105,106,107,108,109,110,111,112,113,114,115","qi":true,
+ "img":"001-000.jpg","cap":"Gerd Chrzanowski, 55, ist Chef der Schwarz Gruppe","cr":"Daniel Hofer für FOCUS-Magazin","q":"Wir brauchen den Staat als Ankerkunden.","qb":"Gerd Chrzanowski"},
+"102":{"au":"Franz Anko-Hubik","te":4,"b":"9,12,13,14,20,21,22,23,24,25,26,28,29,30"},
+"103":{"t":"Das Deutschland-Board","k":"55 Jahre manager magazin","au":"manager magazin","te":28,"sub":[[28,"^Das DeutschlandBoard ",""],[5,"^ls ","Als "],[52,"^.*$","## Der CEO: Gerd Chrzanowski"]],"b":"5,51,52,54,56,58","img":"001-004.jpg","cap":"Gerd Chrzanowski – der CEO im Deutschland-Board des manager magazins","cr":"Michael Kappeler / dpa / picture alliance"}
+}

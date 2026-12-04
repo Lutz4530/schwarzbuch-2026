@@ -1,0 +1,8 @@
+{
+"76":{"k":"Cloud der Schwarz-Gruppe","au":"Denise Klug","b":"8,11,12,13,14","h":[11,13],"img":"001-000.jpg","cap":"Bühnen-Selfie: Digits-CSO Bernie Wagner beim Cloud X Summit von Stackit"},
+"77":{"au":"Boris Dunkel","b":"8,11,12","h":[11],"img":"001-000.png","cap":"Frankreich ist der wichtigste Auslandsmarkt für Lidl"},
+"78":{"au":"Nadine Bradl","te":6,"b":"13,16,17,18,19,20,21,22,23,24,25,26,27,28,29","h":[19],"gsub":[["effi zi","effizi"],["Nutzfl äche","Nutzfläche"],["fl äche","fläche"]],"img":"001-000.png","cap":"Innovative Lösungen braucht es in Zukunft","cr":"Schwarz Gruppe"},
+"79":{"t":"Lidl und die Bundeswehr: Wie sich der Discounter auf Krisensituationen vorbereitet","k":"Übung „Red Storm Charlie“","au":"Peter Wedig","te":2,"sub":[[2,"^Krisensituationen vorbereitet ",""],[8,"^.*$","Lieferketten im Ausnahmezustand: Die Aufgabe der Schwarz Gruppe"]],"b":"4,5,6,8,10,11,12,14,15,16","h":[5,8,11,15],"img":"001-001.png","cap":7},
+"80":{"t":"Discounter baut jetzt Wohnungen auf Nordseeinsel","k":"Nicht für jeden","lay":"feature","au":"BILD","te":13,"b":"17,18,20,22,23,27,28,33,34,35,36","h":[22,27,33,35],"sub":[[18,"^.*$","## Die Daten der Wohnungen"]],"img":"002-006.png","cap":"So soll die neue Lidl-Filiale mit Wohnungen auf Sylt aussehen","cr":"Lidl"},
+"81":{"t":"Lars Klingbeil besucht Schwarz-Digits-Campus in Bad Friedrichshall","au":"Heilbronner Stimme","te":[4,5],"b":"8,11,14,17,20,23,26,38","img":"013-011.png","cap":"Bundesfinanzminister Lars Klingbeil beim Rundgang über den Schwarz-Digits-Campus"}
+}

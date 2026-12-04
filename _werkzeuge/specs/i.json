@@ -1,0 +1,9 @@
+{
+"89":{"au":"connect professional","te":16,"b":"21,22,25,28,29,30,31,32,33,34,35","h":[21,28,32],"img":"001-000.jpg","cap":17},
+"90":{"au":"Manfred Stockburger","b":"8,9,11,12","h":[11]},
+"91":{"t":"Aldi und Lidl in Großbritannien nun offiziell „große Lebensmittelhändler“","k":"Wettbewerbskontrolle","au":"Ingo Rentz","b":"8,9,10,11,12","img":"001-000.jpg","cap":"Aldi und Lidl sehen sich durch den CMA-Entscheid nicht in ihrer Expansion gebremst","cr":"IMAGO / imagebroker / ZUMA PRESS WIRE"},
+"92":{"k":"Sparen mit Laura Wontorra","au":"Horizont","b":"6,7,8,9,10,11,12,13","img":"001-000.jpg","cap":"Laura Wontorra wirbt für Kaufland","cr":"Kaufland"},
+"93":{"t":"Das Wasser der Kindheit","k":"Menschen und Wirtschaft","au":"FAZ","te":10,"sub":[[10,"^Das Wasser der Kindheit ",""],[2,"^as ","Das "],[16,"^ie ","Die "],[17,"^n diesem","In diesem"]],"b":"2,3,4,7,9,13,14,16,17,18,19","join":[4,7,14,18],"img":"001-000.jpg","cap":8},
+"94":{"t":"„Die Kreislaufwirtschaft gewinnt für die Automobilindustrie zunehmend an Bedeutung“","k":"Interview mit Prezero zum Autoteile-Recycling","au":"Kevin Schmidt","te":13,"b":"16,17,18","qi":true},
+"95":{"t":"Cohere sammelt Milliarden ein – Schwarz und Nvidia investieren","k":"KI-Unternehmen","au":"Handelsblatt","te":3,"sub":[[3,"^Nvidia investieren ",""],[10,"^\\. ",""],[34,"^\\. ",""]],"b":"5,6,7,8,9,10,11,12,14,15,16,17,18,19,33,34,35,36,37,41","h":[15,36],"join":[10,11,12,34],"img":"002-003.png","cap":13}
+}
