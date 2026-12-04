@@ -1,0 +1,34 @@
+# Lädt site/ bei jedem Push auf main per FTP(S) auf den Server.
+# Benötigte Secrets (Repo → Settings → Secrets and variables → Actions):
+#   FTP_SERVER      z. B. ftp.christ-company.com
+#   FTP_USERNAME
+#   FTP_PASSWORD
+#   FTP_SERVER_DIR  Zielordner auf dem Server, mit / am Ende, z. B. /schwarzbuch2026/
+# Optional als Variable (nicht Secret): FTP_PROTOCOL = ftps (Standard) oder ftp
+name: Deploy Website
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload per FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./site/
+          # Passwortschutz vom Hoster bleibt unangetastet
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .htaccess
+            .htpasswd

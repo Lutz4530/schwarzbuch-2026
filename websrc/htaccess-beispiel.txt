@@ -1,0 +1,7 @@
+# Passwortschutz für die Subdomain (z. B. schwarzbuch.christ-company.com) – als .htaccess in den Web-Ordner legen.
+# Passwortdatei anlegen (außerhalb des Web-Ordners!):  htpasswd -c /pfad/ausserhalb/.htpasswd schwarz
+AuthType Basic
+AuthName "Schwarzbuch 2026"
+AuthUserFile /pfad/ausserhalb/.htpasswd
+Require valid-user
+Header set X-Robots-Tag "noindex, nofollow"

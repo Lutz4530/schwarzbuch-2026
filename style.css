@@ -1,0 +1,229 @@
+/* Schwarzbuch 2026 – Christ & Company CI */
+@font-face{font-family:Outfit;font-weight:200;src:url(node_modules/@fontsource/outfit/files/outfit-latin-200-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:300;src:url(node_modules/@fontsource/outfit/files/outfit-latin-300-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:400;src:url(node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:500;src:url(node_modules/@fontsource/outfit/files/outfit-latin-500-normal.woff2)}
+@font-face{font-family:Outfit;font-weight:600;src:url(node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2)}
+/* Accent: Sentient Light Italic */
+@font-face{font-family:Accent;font-style:italic;font-weight:300;src:url(assets/fonts/Sentient-Italic.otf)}
+@font-face{font-family:OutfitClean;font-weight:200;src:url(assets/outfit-200-clean.woff2)}
+@font-face{font-family:OutfitClean;font-weight:600;src:url(assets/outfit-600-clean.woff2)}
+
+:root{
+  --indigo:#3B45F2; --blue2:#1320FF; --hellblau:#C7E5FD; --akzent:#33FFFF;
+  --hell:#EDF7FF; --dunkel:#090F1D; --grau:#5b6275;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--hell);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size:9.9pt;line-height:1.5;
+  hyphens:auto;-webkit-hyphens:auto;font-variant-numeric:lining-nums}
+
+/* ---------- Seiten ---------- */
+@page{size:210mm 297mm;margin:22mm 20mm 24mm 20mm;background:var(--hell);
+  @bottom-left{content:"";} }
+@page :right{ @bottom-right{content:counter(page);font:500 7.5pt Outfit;color:var(--indigo);letter-spacing:.12em}
+  @bottom-left{content:"DIE SCHWARZ GRUPPE IM MEDIENJAHR 2026";font:400 6.5pt Outfit;color:var(--grau);letter-spacing:.18em} }
+@page :left{ @bottom-left{content:counter(page);font:500 7.5pt Outfit;color:var(--indigo);letter-spacing:.12em}
+  @bottom-right{content:"CHRIST & COMPANY";font:400 6.5pt Outfit;color:var(--grau);letter-spacing:.18em} }
+@page bleed{margin:0; @bottom-left{content:none} @bottom-right{content:none}}
+
+.bleed{page:bleed;width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page}
+.flow{break-before:page}
+.mk{font-size:1px;color:transparent;position:absolute}
+
+/* Gradient laut CI: sehr dezent, radial, von unten rechts nach oben links */
+.g-dark{background:radial-gradient(130% 110% at 100% 100%,var(--blue2) 0%,var(--indigo) 55%,#3a43e6 100%);color:var(--hell)}
+.g-light{background:radial-gradient(130% 110% at 100% 100%,var(--hellblau) 0%,var(--hell) 70%)}
+
+.label{font:500 7pt Outfit;letter-spacing:.22em;text-transform:uppercase}
+.h1{font-weight:600;text-transform:uppercase;line-height:1.1;letter-spacing:.015em;hyphens:manual;-webkit-hyphens:manual}
+.intro{font-weight:200;line-height:1.35}
+.accent{font-family:Accent,serif;font-style:italic;font-weight:300}
+.ghost{position:absolute;font-family:OutfitClean;font-weight:600;line-height:.8;letter-spacing:-.04em;pointer-events:none;white-space:nowrap}
+
+/* ---------- Cover ---------- */
+.cover{display:flex;align-items:center;justify-content:center}
+.cover .ghost.icon{inset:0;display:flex;align-items:center;justify-content:flex-end;margin-right:-62mm;color:rgba(9,15,29,.085)}
+.cover .ghost.icon svg{height:330mm;width:auto}
+.cover .logos{position:absolute;left:0;right:0;bottom:34mm;display:flex;justify-content:center;gap:5mm}
+.cover .logos img,.cover .logos .ph{width:13mm;height:13mm;object-fit:contain}
+.cover .logos .ph{display:flex;align-items:center;justify-content:center;text-align:center;border:.4pt dashed rgba(199,229,253,.6);font:400 5pt Outfit;color:var(--hellblau);padding:1mm;line-height:1.2}
+.cover .c{position:relative;width:132mm}
+.cover .logo{width:100mm;color:var(--hell);margin-bottom:16mm}
+.cover .logo svg{width:100%;height:auto;display:block}
+.cover .h1{font-size:30pt;color:var(--hell);line-height:1.08}
+.cover .accent{font-size:16pt;color:var(--akzent);margin-top:6mm}
+.cover .foot{position:absolute;left:0;right:0;bottom:18mm;text-align:center;color:var(--hellblau)}
+
+/* ---------- Vorwort ---------- */
+.vw{padding-top:0}
+.vw .label{color:var(--indigo);border-top:.6pt solid var(--indigo);padding-top:3mm}
+.vw .hand{height:16mm;margin:10mm 0 3mm;display:flex;align-items:flex-end;font-family:Accent,serif;font-style:italic;font-size:15pt;color:#a8b3d6}
+.vw .txt{max-width:130mm;font-size:10pt;line-height:1.52}
+.vw .txt p{margin-bottom:2.8mm}
+.vw .sig{margin-top:5mm;font-size:10pt}
+.vw .sig .hand{margin:0;height:15mm}
+.vw .sig .label{border:0;padding:0;color:var(--grau)}
+
+/* ---------- Inhalt ---------- */
+.toc h2{font-weight:400;font-size:30pt;text-transform:uppercase;color:var(--indigo);letter-spacing:.02em;margin:6mm 0 10mm}
+.toc .m{position:relative;padding:3mm 0 5mm 34mm;border-top:.6pt solid var(--indigo)}
+.toc .m>.label{position:absolute;left:0;top:3mm}
+.toc .e{break-inside:avoid}
+.toc .m>div>.e:last-child{border-bottom:0}
+.toc .m>.label{color:var(--indigo);padding-top:1.3mm}
+.toc .m .n{font-weight:600;font-size:15pt;display:block;letter-spacing:0;color:var(--indigo);margin-bottom:.5mm}
+.toc .e{display:grid;grid-template-columns:1fr 12mm;gap:4mm;padding:2mm 0;border-bottom:.3pt solid var(--hellblau);align-items:center}
+.toc .e .ti{font-weight:400;font-size:8.8pt;line-height:1.28}
+.toc .e .me{display:block;font-size:6pt!important;font:400 6.6pt Outfit;letter-spacing:.16em;text-transform:uppercase;color:var(--grau);margin-top:0}
+.toc .e .p{text-align:right;font-weight:500;color:var(--indigo)}
+.toc a{color:inherit;text-decoration:none}
+
+/* ---------- Kapitel ---------- */
+.chapter .ghost{left:12mm;top:14mm;font-size:330pt;color:transparent;-webkit-text-stroke:1pt var(--indigo);opacity:.9}
+/* Kapitel blau (Test): gefüllte, dezente Ziffer wie Styleguide-Zwischenseiten */
+.chapter.blue .ghost{color:rgba(237,247,255,.07);-webkit-text-stroke:0;opacity:1}
+.chapter.blue .t .h1{color:var(--hell)}
+.chapter.blue .t .label{color:var(--akzent)}
+.chapter.blue ol{border-top:0}
+.chapter.blue li{border-bottom-color:rgba(199,229,253,.25);color:var(--hell)}
+.chapter.blue li span{color:var(--akzent)}
+.chapter .t{position:absolute;left:20mm;right:20mm;bottom:28mm}
+.chapter .t .label{color:var(--indigo)}
+.chapter .t .h1{font-size:58pt;color:var(--indigo);margin:2mm 0 10mm;font-weight:400}
+.chapter ol{list-style:none;border-top:.6pt solid var(--indigo);columns:2;column-gap:10mm}
+.chapter li{padding:2.2mm 0;border-bottom:.3pt solid rgba(59,69,242,.25);break-inside:avoid;font-size:9.9pt;line-height:1.35}
+.chapter li span{display:block;margin-bottom:1.3mm;font:500 6.5pt Outfit;letter-spacing:.16em;color:var(--indigo);text-transform:uppercase}
+
+/* ---------- Artikel-Basis ---------- */
+.meta{display:flex;gap:6mm;flex-wrap:wrap}
+.meta div{display:flex;flex-direction:column;gap:.6mm}
+.meta b{font:500 6.3pt Outfit;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.meta i{font-style:normal;font-weight:400;font-size:9pt}
+.body{columns:2;column-gap:8mm;text-align:justify;orphans:3;widows:3}
+.body p{margin-bottom:2.6mm}
+.body h3{font-weight:600;font-size:9.9pt;text-transform:uppercase;letter-spacing:.08em;color:var(--indigo);
+  margin:4.5mm 0 1.6mm;text-align:left;hyphens:manual;break-after:avoid;line-height:1.35}
+.body .dc::first-letter{float:left;font-weight:600;font-size:39pt;line-height:.82;color:var(--indigo);margin:.9mm 2mm 0 0}
+.pq{column-span:all;margin:11mm 0 12mm;padding:0 12mm;text-align:left}
+.pq q::before{content:"„"}
+.pq q::after{content:"“"}
+.pq q{text-indent:-.32em}
+.pq q{quotes:none;font-family:Accent,serif;font-style:italic;font-weight:300;font-size:17pt;line-height:1.28;color:var(--indigo);display:block}
+.pq cite{display:block;margin-top:2.5mm;font:500 6.5pt Outfit;letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--dunkel)}
+
+/* Original-Box (QR + Vorschau) */
+.orig{display:flex;gap:4mm;align-items:center}
+.orig .qr{width:22mm;height:22mm}
+.orig .qr svg{width:100%;height:100%;display:block}
+.orig .qr path,.orig .qr rect:not(.bg){fill:var(--indigo)}
+.orig .th{height:22mm;width:auto;display:block}
+.orig .tx{font-size:7.5pt;line-height:1.35;max-width:46mm}
+.orig .tx b{display:block;font:500 6.3pt Outfit;letter-spacing:.2em;text-transform:uppercase;margin-bottom:1mm}
+.endbox{column-span:all;margin-top:6mm;padding:4mm 5mm;background:var(--hellblau);border-radius:1.5mm;break-inside:avoid}
+.feat .orig .qr path,.feat .orig .qr rect:not(.bg),.kmp .orig .qr path{fill:var(--hell)}
+.endbox .tx{max-width:none}
+.endbox .tx a{color:var(--indigo);word-break:break-all;font-size:6.5pt}
+
+/* ---------- Stil A: Feature (Opener-Seite + Fließtext) ---------- */
+.feat .ghost{display:none;right:-10mm;top:-16mm;font-size:300pt;color:transparent;-webkit-text-stroke:.7pt rgba(199,229,253,.28)}
+.feat .top{position:absolute;left:20mm;right:20mm;top:18mm;display:flex;justify-content:space-between;align-items:center;color:var(--hellblau)}
+.feat .top svg{width:9mm;color:var(--hell)}
+.feat .t{position:absolute;left:20mm;right:24mm;top:92mm}
+.feat .kick{color:var(--akzent)}
+.feat .t .h1{font-size:40pt;margin:6mm 0 9mm;color:var(--hell)}
+.feat .t .intro{font-size:15pt;color:var(--hellblau);max-width:150mm}
+.feat .bot{position:absolute;left:20mm;right:20mm;bottom:20mm;display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:.5pt solid rgba(199,229,253,.45);padding-top:6mm}
+.feat .bot .meta{color:var(--hell)}
+.feat .orig .tx{color:var(--hellblau)}
+
+/* ---------- Stil B: Standard ---------- */
+.std .head{padding-top:0;display:flex;justify-content:space-between;color:var(--indigo)}
+.std .head .med{font-weight:600}
+.std .h1{font-size:28pt;color:var(--indigo);margin:12mm 0 6mm;max-width:160mm}
+.std .intro{font-size:13.5pt;max-width:150mm;margin-bottom:6mm}
+.std .meta{color:var(--dunkel);padding:3mm 0;border-top:.4pt solid var(--hellblau);border-bottom:.4pt solid var(--hellblau);margin-bottom:7mm}
+.std .meta b{color:var(--indigo);opacity:1}
+
+/* ---------- Stil C: Kompakt (1 Seite, Seitenleiste) ---------- */
+.kmp{display:grid;grid-template-columns:62mm 1fr}
+.kmp .side{position:relative;padding:20mm 9mm 20mm 14mm;display:flex;flex-direction:column}
+.kmp .side .day{font-weight:200;font-size:96pt;line-height:.8;color:var(--hell);letter-spacing:-.03em}
+.kmp .side .mon{color:var(--akzent);margin:4mm 0 14mm}
+.kmp .side .meta{flex-direction:column;gap:4mm;color:var(--hell)}
+.kmp .side .orig{margin-top:auto;flex-direction:column;align-items:flex-start}
+.kmp .side .orig .tx{color:var(--hellblau)}
+.kmp .side .orig .row{display:flex;gap:3mm;align-items:flex-end}
+.kmp .main{padding:16mm 16mm 20mm 11mm;display:flex;flex-direction:column}
+.kmp .kick{color:var(--indigo)}
+.kmp .h1{font-size:22pt;color:var(--indigo);margin:3mm 0 4mm}
+.kmp .intro{font-size:11pt;margin-bottom:5mm;padding-bottom:5mm;border-bottom:.6pt solid var(--indigo)}
+.kmp .body{columns:2;column-gap:6mm;font-size:8.6pt;line-height:1.42}
+.kmp .body h3{font-size:7.8pt;margin-top:3mm}
+.kmp .pn{position:absolute;right:20mm;bottom:12.2mm;font:500 7.5pt Outfit;color:var(--indigo);letter-spacing:.12em}
+.kmp .pn.l{right:auto;left:76mm}
+.kmp .body{text-align:left;hyphens:auto}
+.pq q{hyphens:manual;-webkit-hyphens:manual}
+
+/* Artikelbild */
+.fig{break-inside:avoid;margin:1mm 0 4mm}
+.fig img{width:100%;display:block}
+.fig figcaption{font-size:6.8pt;line-height:1.35;color:var(--grau);margin-top:1.5mm;text-align:left;hyphens:manual}
+
+/* Interview */
+.body p.q{font-weight:500;color:var(--indigo);margin:4mm 0 2mm;text-align:left;hyphens:manual;break-after:avoid}
+.body p b{font-weight:600}
+
+
+/* Stil „Bild“ (Göbber): hell, zentriert, großes Foto unten randabfallend */
+.bildop .medlogo{position:absolute;left:20mm;right:20mm;top:16mm}
+.bildop .t{position:absolute;left:24mm;right:24mm;top:40mm;text-align:center}
+.bildop .h1{font-size:28pt;color:var(--indigo);margin-bottom:5mm}
+.bildop .intro{font-size:12pt;max-width:150mm;margin:0 auto}
+.bildop .by{margin-top:5mm;font-size:8.5pt}
+.bildop .by i{font-style:normal;margin:0 2.5mm;color:var(--indigo)}
+.bildop .by b{font-weight:500}
+.bildop .lead{position:absolute;left:20mm;right:20mm;top:112mm;columns:2;column-gap:8mm;text-align:justify}
+.bildop .lead .dc::first-letter{float:left;font-weight:600;font-size:39pt;line-height:.82;color:var(--indigo);margin:.9mm 2mm 0 0}
+.bildop .hero{position:absolute;left:0;right:0;bottom:0;height:150mm;background-size:cover;background-position:center 30%}
+.bildop .cap{position:absolute;right:6mm;bottom:3mm;font-size:6pt;color:#fff;text-shadow:0 0 2mm rgba(0,0,0,.6)}
+
+/* Medienlogo: zentriert zwischen zwei Linien (wie 2025, kleiner) */
+.medlogo{display:flex;align-items:center;gap:6mm;margin-bottom:6mm}
+.medlogo::before,.medlogo::after{content:"";flex:1;border-top:.5pt solid rgba(59,69,242,.45)}
+.medlogo img{height:7mm;max-width:52mm;object-fit:contain}
+.medlogo.txt span{font:600 9pt Outfit;letter-spacing:.2em;text-transform:uppercase;color:var(--indigo)}
+.medlogo.inv img{filter:brightness(0) invert(1);opacity:.95}
+.medlogo.inv::before,.medlogo.inv::after{border-color:rgba(199,229,253,.45)}
+.medlogo.inv.txt span{color:var(--hell)}
+.feat .top{gap:8mm}
+.feat .top .medlogo{flex:1;margin:0}
+.std .medlogo{margin-bottom:4mm}
+
+/* Platzhalter */
+.ph{break-before:page}
+.ph .h1{font-size:20pt;color:var(--indigo);opacity:.55;margin:14mm 0 4mm}
+.ph .label{color:var(--grau)}
+.ph .phnote{margin-top:10mm;font-family:Accent,serif;font-style:italic;color:#9aa3c4;font-size:12pt}
+
+/* Abschluss */
+.closing{display:flex;align-items:center;justify-content:center}
+.closing .c{width:130mm;text-align:center}
+.closing .big{font-weight:300;font-size:46pt;color:var(--indigo);margin-bottom:8mm}
+.closing p{font-size:11pt;line-height:1.6;margin-bottom:22mm}
+.closing .cc{width:70mm;margin:0 auto 12mm;color:var(--indigo)}
+.closing .cc svg{width:100%;height:auto;display:block}
+.closing .sub{display:flex;justify-content:center;align-items:center;gap:7mm;padding-top:8mm;border-top:.5pt solid rgba(59,69,242,.35)}
+.closing .sub .qr{width:20mm;height:20mm}
+.closing .sub .qr svg{width:100%;height:100%;display:block}
+.closing .sub .qr path{fill:var(--indigo)}
+.closing .sub .adr{text-align:left;font-size:8.5pt;line-height:1.5}
+.closing .sub .adr b{font-weight:500;color:var(--indigo)}
+
+.cover .accent{max-width:120mm;line-height:1.35}
+.flow>.medlogo:first-child{margin-bottom:6mm}
+.closing .danke{font-size:58pt;font-weight:400;color:var(--indigo);margin-bottom:10mm}
+
+.toc .e .me{margin:0 0 1mm}
+.toc .e.last,.chapter li.last{border-bottom:0}

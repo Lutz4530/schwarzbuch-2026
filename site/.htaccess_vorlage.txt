@@ -1,0 +1,8 @@
+# Nur nötig, wenn der Hoster keinen "Verzeichnisschutz" im Menü hat.
+# In ".htaccess" umbenennen und AuthUserFile-Pfad eintragen (siehe Anleitung).
+AuthType Basic
+AuthName "Schwarzbuch 2026"
+AuthUserFile /HIER/ABSOLUTEN/PFAD/EINTRAGEN/.htpasswd
+Require valid-user
+DirectoryIndex index.html
+Options -Indexes
