@@ -317,3 +317,36 @@ figcaption{font-size:12px;color:var(--grau);margin-top:8px;line-height:1.4}
   .card .cb h3{hyphens:auto;-webkit-hyphens:auto}
 }
 .danke .ver{font-size:11px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--hellblau);opacity:.7;margin:28px auto 0;max-width:none;text-align:center}
+
+/* ---------- Robustheit mobil (11.12.) ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:rgba(59,69,242,.12);touch-action:manipulation}
+h1,h2,h3,.nm,.rh h1,.card h3,.rend strong{overflow-wrap:break-word}
+.rh h1,.card .cb h3,.rend .nx strong,.rend .nm strong{hyphens:auto;-webkit-hyphens:auto}
+.rart img,.rart figure,.rart svg{max-width:100%;height:auto}
+.rb{overflow-wrap:break-word}
+.rsec:last-child{min-height:calc(100dvh - var(--hh))}
+.rend .nm>span:first-child{min-width:0}
+.dml{padding:10px 0;margin:-10px 0}
+.top .brand{padding:8px 0;margin:-8px 0}
+@media (max-width:420px){
+  .rend .nm{padding:26px 20px;gap:14px}
+  .rend .nm strong{font-size:clamp(26px,8vw,34px)}
+  .rend .nm .nma{width:44px;height:44px}
+}
+/* Touch-Geräte: Hover-Effekte nicht „kleben“ lassen */
+@media (hover:none){
+  .mh:hover{background:none}
+  .mh:hover .nm{transform:none}
+  .mh:hover .no{color:var(--hellblau)}
+  .month.open .mh:hover .no{color:var(--indigo)}
+  .mh:hover .pm{transform:none}
+  .month.open .mh:hover .pm{transform:none}
+  .card:hover{box-shadow:none}
+  .card:hover .vis.photo img{transform:none}
+  .book:hover .bk{transform:none}
+  .rend .nm:hover .nma,.rend .nx:hover .nxa{transform:none}
+  .dbtn:hover i{transform:none}
+}
+.danke address a{display:inline-block;padding:8px 0;margin:-8px 0}
+.rx:focus:not(:focus-visible),.rp:focus:not(:focus-visible),.rn:focus:not(:focus-visible),.lbx:focus:not(:focus-visible){outline:none}

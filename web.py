@@ -218,7 +218,8 @@ DOWNLOAD = "" if NOPDF and not BOOK_SET else f'''<section class="dl" id="downloa
 page = f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Die Schwarz Gruppe im Medienjahr 2026 · Christ &amp; Company</title>
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="web.css"></head>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#3B45F2"><meta name="format-detection" content="telephone=no"><link rel="stylesheet" href="web.css">
+<noscript><style>.mp{{grid-template-rows:1fr!important}}.card{{opacity:1!important;transform:none!important}}.btn.read,.tc{{display:none!important}}</style></noscript></head>
 <body>
 <header class="top"><a class="brand" href="#start" aria-label="Christ &amp; Company">{LOGO}</a>
 <nav class="mnav" aria-label="Monate">{nav}</nav></header>

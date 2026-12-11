@@ -117,8 +117,11 @@
     $(".rp", R).disabled = cur <= 0; $(".rn", R).disabled = cur >= order.length - 1;
     history.replaceState(null, "", "#" + id);
   }
-  function openReader(id) {
+  // Zurück-Taste/-Geste auf dem Handy schließt den Reader statt die Seite zu verlassen
+  let pushed = false;
+  function openReader(id, fromLoad) {
     if (!$("#t-" + id)) return;
+    if (!R.classList.contains("on") && !fromLoad) { history.pushState({ reader: 1 }, "", "#" + id); pushed = true; }
     rs.replaceChildren(section(id)); rs.scrollTop = 0; setLoc(id, R.classList.contains("on"));
     R.classList.add("on"); R.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lock");
     $(".rx", R).focus({ preventScroll: true });
@@ -152,6 +155,11 @@
   }, { passive: true });
   function closeReader() {
     if (!R.classList.contains("on")) return;
+    if (pushed) { pushed = false; history.back(); return; }   // popstate schließt
+    doClose();
+  }
+  addEventListener("popstate", () => { if (R.classList.contains("on")) { pushed = false; if (L.classList.contains("on")) closeLB(); doClose(); } });
+  function doClose() {
     R.classList.remove("on"); R.setAttribute("aria-hidden", "true"); document.documentElement.classList.remove("lock");
     const id = order[cur], card = id && $("#" + id);
     if (card) { const sec = card.closest(".month"); history.replaceState(null, "", "#" + sec.id);
@@ -200,11 +208,11 @@
   const vw = $(".vw"), more = $(".more", vw);
   more.addEventListener("click", () => { vw.classList.toggle("open"); more.textContent = vw.classList.contains("open") ? "Weniger" : "Weiterlesen"; });
 
-  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (order.includes(h) && order[cur] !== h) openReader(h); });
+  addEventListener("hashchange", () => { const h = location.hash.slice(1); if (order.includes(h) && order[cur] !== h && !R.classList.contains("on")) openReader(h, true); });
 
   /* ---------- Start: Deeplink oder Januar offen ---------- */
   const h = location.hash.slice(1);
-  if (h.startsWith("a-") && $("#" + h)) { openMonth($("#" + h).closest(".month"), false); if (order.includes(h)) openReader(h); }
+  if (h.startsWith("a-") && $("#" + h)) { openMonth($("#" + h).closest(".month"), false); if (order.includes(h)) openReader(h, true); }
   else if (h.startsWith("m") && $("#" + h)) openMonth($("#" + h));
 
 
