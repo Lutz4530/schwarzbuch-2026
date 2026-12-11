@@ -58,7 +58,7 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 /* ---------- Vorwort ---------- */
 .vw{padding-top:0}
 .vw .label{color:var(--indigo);border-top:.6pt solid var(--indigo);padding-top:3mm}
-.vw .hand{height:16mm;margin:10mm 0 3mm;display:flex;align-items:flex-end;font-family:Accent,serif;font-style:italic;font-size:15pt;color:#a8b3d6}
+.vw .hand{height:16mm;margin:10mm 0 3mm;display:flex;align-items:flex-end;font-family:Accent,serif;font-style:italic;font-size:15pt;color:var(--indigo)}
 .vw .txt{max-width:130mm;font-size:10pt;line-height:1.52}
 .vw .txt p{margin-bottom:2.8mm}
 .vw .sig{margin-top:5mm;font-size:10pt}
@@ -233,3 +233,6 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .meta .qmini .qr svg{width:100%;height:100%;display:block}
 .meta .qmini .qr path,.meta .qmini .qr rect:not(.bg){fill:var(--indigo)}
 .meta .qmini span{font:500 6.3pt Outfit;letter-spacing:.2em;text-transform:uppercase;color:var(--indigo);line-height:1.5}
+
+.body p.li{position:relative;padding-left:4mm;margin-bottom:1mm;text-align:left}
+.body p.li::before{content:"";position:absolute;left:.6mm;top:.62em;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--indigo)}

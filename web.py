@@ -22,6 +22,7 @@ BOOK_PDF = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--book-pd
 BOOK_INFO = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--book-info=")), "PDF · 131 Seiten · 2,2 MB")
 PDF_BASE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--pdf-base=")), "../../../Artikelsammlung PDF/")
 
+BOOK_SET = any(a.startswith("--book-pdf=") for a in sys.argv)
 NOPDF = "--no-pdf" in sys.argv     # schlanke Online-Version: keine PDFs, kein Buch-Download
 FLAT = "--flat-pdf" in sys.argv   # Online: PDFs als pdf/<artikel-id>.pdf
 sys.argv = [sys.argv[0], "schwarz"]
@@ -112,6 +113,7 @@ def body(a):
     for p in a["paras"]:
         if p.startswith("## "): out.append(f"<h3>{E(p[3:])}</h3>"); continue
         if p.startswith("?? "): out.append(f'<p class="q">{E(p[3:])}</p>'); continue
+        if p.startswith("• "): out.append(f'<p class="li">{E(p[2:])}</p>'); continue
         out.append("<p>" + re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(p)) + "</p>"); n += 1
         if n == 1 and a.get("image"):
             out.append(figure(a, a["image"]))
@@ -201,7 +203,7 @@ for m_, lst_ in by.items():
 meta = json.dumps({aid(a): {"m": a["d"].month, "mon": MONATE[a["d"].month-1], "pos": a["pos"], "n": a["n"], "y": a["i"] + 1, "yn": len(seq),
                             "dm": f'{datum(a, True)} · {a["medium"]}', "pdf": pdf_href(a), "url": a.get("url", "") if str(a.get("url", "")).startswith("http") else "", "title": a["title"]} for a in seq})
 
-DOWNLOAD = "" if NOPDF else f'''<section class="dl" id="download"><div class="wrap dlw">
+DOWNLOAD = "" if NOPDF and not BOOK_SET else f'''<section class="dl" id="download"><div class="wrap dlw">
 <a class="book" href="{quote(BOOK_PDF)}" download aria-label="Schwarzbuch 2026 als PDF herunterladen">
   <span class="bk"><span class="bghost">{ICON}</span><span class="blogo">{LOGO}</span>
   <span class="bt1">Die Schwarz Gruppe<br>im Medienjahr 2026</span><span class="bt2">{E(LEITMOTIV)}</span></span></a>
@@ -236,7 +238,7 @@ page = f'''<!DOCTYPE html>
 
 <footer class="danke"><div class="wrap">
 <h2>Danke.</h2>
-<p>[Entwurf] Ein Jahr voller Bewegung – und voller Geschichten, die erzählt werden wollten. Wir danken der Schwarz Gruppe und allen, die daran mitgewirkt haben, für das Vertrauen, den offenen Austausch und die Möglichkeit, diesen Weg kommunikativ zu begleiten. Wir freuen uns auf alles, was 2027 bringt.</p>
+<p>Ein Jahr voller Bewegung – und voller Geschichten, die erzählt werden wollten. Wir danken der Schwarz Gruppe und allen, die daran mitgewirkt haben, für das Vertrauen, den offenen Austausch und die Möglichkeit, diesen Weg kommunikativ zu begleiten. Wir freuen uns auf alles, was 2027 bringt.</p>
 <a class="fl" href="https://christ-company.com/" target="_blank" rel="noopener" aria-label="Christ &amp; Company Website">{LOGO}</a>
 <address>Christ &amp; Company GmbH &amp; Co. KG · Kurfürstendamm 212 · 10719 Berlin · <a href="https://christ-company.com/" target="_blank" rel="noopener">christ-company.com</a></address>
 </div></footer>

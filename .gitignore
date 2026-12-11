@@ -4,3 +4,5 @@ __pycache__/
 *.tgz
 *.pdf
 .DS_Store
+!buch/Schwarzbuch_2026_Webversion.pdf
+!site/Schwarzbuch_2026.pdf

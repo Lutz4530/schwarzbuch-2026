@@ -8,7 +8,10 @@ from pypdf import PdfReader
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent
-VORWORT = sys.argv[1] if len(sys.argv) > 1 else "schwarz"   # Empfänger: schwarz | chrzanowski | vorstand
+_POS = [a for a in sys.argv[1:] if not a.startswith("--")]
+VORWORT = _POS[0] if _POS else "schwarz"   # Empfänger: schwarz | chrzanowski | vorstand
+DRUCK = "--druck" in sys.argv               # Druckfassung: Anrede + Unterschrift bleiben frei (werden von Hand ergänzt)
+OUTFILE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--out=")), "Schwarzbuch_2026.pdf")
 CHAPTER_BG = "g-dark"   # Kapitelseiten: "g-dark" (blau) oder "g-light" (hell)
 LEITMOTIV = "Verantwortung übernehmen – Deutschlands Wirtschaft stärken, Europas Zukunft gestalten."
 MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]
@@ -50,6 +53,8 @@ def body_html(a, quote_after=3, endbox=True):
             out.append(f"<h3>{E(p[3:])}</h3>"); continue
         if p.startswith("?? "):
             out.append(f'<p class="q">{E(p[3:])}</p>'); continue
+        if p.startswith("• "):
+            out.append(f'<p class="li">{E(p[2:])}</p>'); continue
         cls = ' class="dc"' if n == 0 else ""
         txt = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(p))
         out.append(f"<p{cls}>{txt}</p>"); n += 1
@@ -85,7 +90,12 @@ def medlogo(a, dark=False):
         return f'<div class="medlogo{" inv" if dark else ""}"><img src="assets/medien/{n}.png" alt="{E(a["medium"])}"></div>'
     return f'<div class="medlogo txt{" inv" if dark else ""}"><span>{E(a["medium"])}</span></div>'
 
+def has_url(a): return str(a.get("url", "")).startswith("http")
+
 def orig(a, full=False):
+    if not has_url(a):    # Print-/E-Paper-Artikel ohne Online-Fassung: kein QR-Code
+        return (f'<div class="orig"><img class="th" src="assets/{a["thumb"]}">'
+                f'<div class="tx"><b>Originalartikel · {E(a["medium"])}</b>Erschienen in der Print- bzw. E-Paper-Ausgabe.</div></div>')
     link = f'<a href="{E(a["url"])}">{E(a["url"])}</a>' if full else "Scannen und den Artikel im Original lesen."
     return (f'<div class="orig"><div class="qr">{qr(a["url"])}</div>'
             f'<img class="th" src="assets/{a["thumb"]}">'
@@ -121,8 +131,8 @@ def vorwort(key):
     m = dict((l.split(":",1)[0].strip(), l.split(":",1)[1].strip()) for l in fm.strip().splitlines())
     paras = "".join(f"<p>{E(x.strip())}</p>" for x in body.strip().split("\n\n"))
     return (f'<section class="flow vw"><div class="label">Vorwort</div>'
-            f'<div class="hand">[handschriftlich: {E(m["anrede"])}]</div><div class="txt">{paras}</div>'
-            f'<div class="sig">{E(m["gruss"])}<div class="hand">[Unterschrift]</div><div class="label">{E(m["unterschrift"])}</div></div></section>')
+            f'<div class="hand">{"" if DRUCK else E(m["anrede"])}</div><div class="txt">{paras}</div>'
+            f'<div class="sig">{E(m["gruss"])}<div class="hand"></div><div class="label">{E(m["unterschrift"])}</div></div></section>')
 
 def sequence(arts):
     """Ganzes Jahr laut Artikelliste. Gebaute Artikel (content/) ersetzen ihren Listeneintrag, alle anderen werden Platzhalter."""
@@ -165,7 +175,7 @@ def art_platzhalter(a, i):
 def closing():
     return f'''<section class="bleed g-light closing"><div class="c">
 <div class="h1 danke">Danke.</div>
-<p>[Entwurf] Ein Jahr voller Bewegung – und voller Geschichten, die erzählt werden wollten. Wir danken der Schwarz Gruppe und allen, die daran mitgewirkt haben, für das Vertrauen, den offenen Austausch und die Möglichkeit, diesen Weg kommunikativ zu begleiten. Wir freuen uns auf alles, was 2027 bringt.</p>
+<p>Ein Jahr voller Bewegung – und voller Geschichten, die erzählt werden wollten. Wir danken der Schwarz Gruppe und allen, die daran mitgewirkt haben, für das Vertrauen, den offenen Austausch und die Möglichkeit, diesen Weg kommunikativ zu begleiten. Wir freuen uns auf alles, was 2027 bringt.</p>
 <div class="cc">{svg("christ-und-company_logo_blue.svg", "#3B45F2")}</div>
 <div class="sub"><div class="qr">{qr("https://christ-company.com/")}</div><div class="adr">Christ &amp; Company GmbH &amp; Co. KG<br>Kurfürstendamm 212<br>10719 Berlin<br><b>christ-company.com</b></div></div>
 </div></section>'''
@@ -202,6 +212,7 @@ def art_standard(a, i):
 
 def meta_mini(a):
     """Kurze Artikel: Original-QR in der Meta-Zeile statt Link-Box am Ende (spart die Restseite)."""
+    if not has_url(a): return meta_html(a)
     return meta_html(a).replace("</div></div>", f'</div><div class="qmini"><div class="qr">{qr(a["url"])}</div><span>Original<br>scannen</span></div></div>', 1)
 
 def art_kompakt(a, i, pages):
@@ -210,8 +221,8 @@ def art_kompakt(a, i, pages):
     return f'''<section class="bleed kmp" id="a{i}"><span class="mk">@@A{i}@@</span>
 <div class="side g-dark"><div class="day">{a["d"]:%d}</div><div class="label mon">{MON3[a["d"].month-1]} 2026</div>
 <div class="meta"><div><b>Medium</b><i>{E(a["medium"])}</i></div><div><b>Autor</b><i>{E(a.get("author","–"))}</i></div></div>
-<div class="orig"><div class="row"><div class="qr">{qr(a["url"])}</div><img class="th" src="assets/{a["thumb"]}"></div>
-<div class="tx"><b>Originalartikel</b>Scannen und im Original lesen.</div></div></div>
+<div class="orig"><div class="row">{f'<div class="qr">{qr(a["url"])}</div>' if has_url(a) else ""}<img class="th" src="assets/{a["thumb"]}"></div>
+<div class="tx"><b>Originalartikel</b>{"Scannen und im Original lesen." if has_url(a) else "Print- bzw. E-Paper-Ausgabe."}</div></div></div>
 <div class="main"><div class="label kick">{E(a.get("kicker",""))}</div><div class="h1">{E(a["title"])}</div>
 <div class="intro">{E(a["teaser"])}</div>{body_html(a, endbox=False)}</div>
 <div class="pn {side}">{p}</div></section>'''
@@ -288,7 +299,7 @@ def find_pages(pdf):
 if __name__ == "__main__":
     files = sorted(glob.glob(str(ROOT/"content/2026-*/*.md")))
     arts = sorted((parse(f) for f in files), key=lambda a: a["d"])
-    out = ROOT/"Schwarzbuch_2026.pdf"
+    out = ROOT/OUTFILE
     render(build_html(arts, {}), out)
     pages = find_pages(out)
     render(build_html(arts, pages), out)
