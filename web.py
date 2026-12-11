@@ -28,6 +28,9 @@ FLAT = "--flat-pdf" in sys.argv   # Online: PDFs als pdf/<artikel-id>.pdf
 sys.argv = [sys.argv[0], "schwarz"]
 import build as B                                    # parse, sequence, svg, norm … aus dem Buch-Build
 E = html.escape
+import os
+VERSION = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "–"
+STAND = os.environ.get("SITE_DATE") or dt.date.today().strftime("%d.%m.%Y")
 MONATE, LEITMOTIV = B.MONATE, B.LEITMOTIV
 
 # ---------- Inhalte ----------
@@ -241,6 +244,7 @@ page = f'''<!DOCTYPE html>
 <p>Ein Jahr voller Bewegung – und voller Geschichten, die erzählt werden wollten. Wir danken der Schwarz Gruppe und allen, die daran mitgewirkt haben, für das Vertrauen, den offenen Austausch und die Möglichkeit, diesen Weg kommunikativ zu begleiten. Wir freuen uns auf alles, was 2027 bringt.</p>
 <a class="fl" href="https://christ-company.com/" target="_blank" rel="noopener" aria-label="Christ &amp; Company Website">{LOGO}</a>
 <address>Christ &amp; Company GmbH &amp; Co. KG · Kurfürstendamm 212 · 10719 Berlin · <a href="https://christ-company.com/" target="_blank" rel="noopener">christ-company.com</a></address>
+<p class="ver">Version {VERSION} · Stand {STAND}</p>
 </div></footer>
 
 <div class="reader" id="reader" aria-hidden="true"><div class="rbar"><button class="rx" aria-label="schließen">✕</button>
