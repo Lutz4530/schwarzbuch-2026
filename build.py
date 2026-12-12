@@ -132,7 +132,7 @@ def vorwort(key):
     m = dict((l.split(":",1)[0].strip(), l.split(":",1)[1].strip()) for l in fm.strip().splitlines())
     paras = "".join(f"<p>{E(x.strip())}</p>" for x in body.strip().split("\n\n"))
     return (f'<section class="flow vw"><div class="label">Vorwort</div>'
-            f'<div class="hand">{"" if DRUCK else E(m["anrede"])}</div><div class="txt">{paras}</div>'
+            f'<div class="hand">{"" if DRUCK else '<span class="hint">[Anrede wird handschriftlich ergänzt]</span>'}</div><div class="txt">{paras}</div>'
             f'<div class="sig">{E(m["gruss"])}<div class="hand"></div><div class="label">{E(m["unterschrift"])}</div></div></section>')
 
 def sequence(arts):
