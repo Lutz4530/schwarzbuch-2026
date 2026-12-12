@@ -236,3 +236,8 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 
 .body p.li{position:relative;padding-left:4mm;margin-bottom:1mm;text-align:left}
 .body p.li::before{content:"";position:absolute;left:.6mm;top:.62em;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--indigo)}
+.body p.li b.hl{font-weight:500;background:var(--hellblau);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 1mm;margin:0 -1mm}
+/* Korrektur 12.12.: Zitat mittig, Quelle rechtsbündig */
+.pq{text-align:center}
+.pq q{text-indent:0}
+.pq cite{text-align:right}

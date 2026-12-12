@@ -13,7 +13,7 @@ VORWORT = _POS[0] if _POS else "schwarz"   # Empfänger: schwarz | chrzanowski |
 DRUCK = "--druck" in sys.argv               # Druckfassung: Anrede + Unterschrift bleiben frei (werden von Hand ergänzt)
 OUTFILE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--out=")), "Schwarzbuch_2026.pdf")
 CHAPTER_BG = "g-dark"   # Kapitelseiten: "g-dark" (blau) oder "g-light" (hell)
-LEITMOTIV = "Verantwortung übernehmen – Deutschlands Wirtschaft stärken, Europas Zukunft gestalten."
+LEITMOTIV = "Verantwortung übernehmen, Deutschlands Wirtschaft stärken, Europas Zukunft gestalten."
 MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]
 MON3 = ["JAN","FEB","MÄR","APR","MAI","JUN","JUL","AUG","SEP","OKT","NOV","DEZ"]
 E = html.escape
@@ -54,7 +54,7 @@ def body_html(a, quote_after=3, endbox=True):
         if p.startswith("?? "):
             out.append(f'<p class="q">{E(p[3:])}</p>'); continue
         if p.startswith("• "):
-            out.append(f'<p class="li">{E(p[2:])}</p>'); continue
+            out.append('<p class="li">' + re.sub(r"\*\*(.+?)\*\*", r'<b class="hl">\1</b>', E(p[2:])) + '</p>'); continue
         cls = ' class="dc"' if n == 0 else ""
         txt = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(p))
         out.append(f"<p{cls}>{txt}</p>"); n += 1
@@ -70,6 +70,7 @@ def figure(a):
     px = Image.open(ROOT/"assets/bilder"/a["image"]).width
     maxmm = px / 250 * 25.4
     if a.get("fit", 0) >= 2: maxmm = min(maxmm, 55)
+    if a.get("image_full"): maxmm = 999                 # Kundenwunsch: Bild auf volle Spaltenbreite (geringere Auflösung akzeptiert)
     if maxmm < 60: print(f"WARNUNG: Bild {a['image']} nur {maxmm:.0f} mm druckfähig")
     cap = E(a.get("image_caption", "")); cr = E(a.get("image_credit", ""))
     return (f'<figure class="fig"><img src="assets/bilder/{a["image"]}" style="max-width:{maxmm:.1f}mm">'

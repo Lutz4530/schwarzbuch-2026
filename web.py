@@ -116,7 +116,7 @@ def body(a):
     for p in a["paras"]:
         if p.startswith("## "): out.append(f"<h3>{E(p[3:])}</h3>"); continue
         if p.startswith("?? "): out.append(f'<p class="q">{E(p[3:])}</p>'); continue
-        if p.startswith("• "): out.append(f'<p class="li">{E(p[2:])}</p>'); continue
+        if p.startswith("• "): out.append('<p class="li">' + re.sub(r"\*\*(.+?)\*\*", r'<b class="hl">\1</b>', E(p[2:])) + '</p>'); continue
         out.append("<p>" + re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(p)) + "</p>"); n += 1
         if n == 1 and a.get("image"):
             out.append(figure(a, a["image"]))

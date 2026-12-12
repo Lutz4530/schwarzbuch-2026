@@ -350,3 +350,7 @@ h1,h2,h3,.nm,.rh h1,.card h3,.rend strong{overflow-wrap:break-word}
 }
 .danke address a{display:inline-block;padding:8px 0;margin:-8px 0}
 .rx:focus:not(:focus-visible),.rp:focus:not(:focus-visible),.rn:focus:not(:focus-visible),.lbx:focus:not(:focus-visible){outline:none}
+.body p.li b.hl,.reader p.li b.hl{font-weight:500;background:#C7E5FD;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .2em;margin:0 -.2em}
+/* Korrektur 12.12.: Zitat mittig, Quelle rechtsbündig */
+.rb blockquote{text-align:center}
+.rb blockquote cite{text-align:right}
