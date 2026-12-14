@@ -59,7 +59,7 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .vw{padding-top:0}
 .vw .label{color:var(--indigo);border-top:.6pt solid var(--indigo);padding-top:3mm}
 .vw .hand{height:16mm;margin:10mm 0 3mm;display:flex;align-items:flex-end;font-family:Accent,serif;font-style:italic;font-size:15pt;color:var(--indigo)}
-.vw .txt{max-width:130mm;font-size:10pt;line-height:1.52}
+.vw .txt{max-width:130mm;font-size:10pt;line-height:1.52;text-align:justify;hyphens:auto}
 .vw .txt p{margin-bottom:2.8mm}
 .vw .sig{margin-top:5mm;font-size:10pt}
 .vw .sig .hand{margin:0;height:15mm}
@@ -229,7 +229,7 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .toc .e.last,.chapter li.last{border-bottom:0}
 /* Kurze Artikel: QR zum Original in der Meta-Zeile */
 .meta .qmini{margin-left:auto;flex-direction:row!important;align-items:center;gap:2.5mm!important}
-.meta .qmini .qr{width:13mm;height:13mm}
+.meta .qmini .qr{width:17mm;height:17mm}
 .meta .qmini .qr svg{width:100%;height:100%;display:block}
 .meta .qmini .qr path,.meta .qmini .qr rect:not(.bg){fill:var(--indigo)}
 .meta .qmini span{font:500 6.3pt Outfit;letter-spacing:.2em;text-transform:uppercase;color:var(--indigo);line-height:1.5}
@@ -244,3 +244,9 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .vw .hand .hint{font:400 8pt Outfit;font-style:normal;letter-spacing:.04em;color:var(--grau)}
 .meta .qnote span{letter-spacing:.08em;text-transform:none;font-size:7pt;max-width:42mm;text-align:right}
 .chapter + .flow.std{position:relative}.chapter + .flow.std::before{content:"";position:absolute;left:-2mm;right:-2mm;top:-2px;height:5px;background:var(--hell);z-index:5}
+/* Korrektur 14.12.: QR-Codes sicher lesbar – dunkel auf Weiß mit Ruhezone, nie invertiert */
+.orig .qr,.meta .qmini .qr,.closing .sub .qr{background:#fff;padding:1.8mm;box-sizing:border-box;border-radius:.8mm}
+.orig .qr path,.orig .qr rect:not(.bg),.feat .orig .qr path,.feat .orig .qr rect:not(.bg),.kmp .orig .qr path,
+.meta .qmini .qr path,.meta .qmini .qr rect:not(.bg),.closing .sub .qr path{fill:var(--dunkel)!important}
+.orig .qr{width:25mm;height:25mm}
+.meta .qmini .qr{width:22mm;height:22mm;padding:1.5mm}

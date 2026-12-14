@@ -24,7 +24,7 @@ def svg(name, fill="currentColor"):
     return s.replace("fill:rgb(59,69,242)", f"fill:{fill}").replace('width="100%" height="100%"', '')
 
 def qr(url):
-    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_L)
     q.add_data(url); q.make()
     img = q.make_image(image_factory=qrcode.image.svg.SvgPathImage)
     b = io.BytesIO(); img.save(b)
@@ -42,7 +42,7 @@ def parse(path, web=False):
     fit = int(meta.get("fit", 0) or 0)                 # Einpassung gegen fast leere Restseiten (nur Buch)
     if web: fit = 0                                    # Website: Bild und Zitat immer zeigen
     if fit >= 1: meta.pop("quote", None)
-    if fit >= 3 and meta["layout"] == "standard": meta.pop("image", None)
+    if fit >= 3 and meta["layout"] == "standard" and not meta.get("keep_image"): meta.pop("image", None)
     meta["fit"] = fit
     return meta
 
@@ -65,15 +65,14 @@ def body_html(a, quote_after=3, endbox=True):
     return "<div class='body'>" + "".join(out) + "</div>"
 
 def figure(a):
-    """Bild max. so breit, dass es im Druck >= 250 dpi hat."""
+    """Bild auf volle Spaltenbreite."""
     from PIL import Image
     px = Image.open(ROOT/"assets/bilder"/a["image"]).width
-    maxmm = px / 250 * 25.4
-    if a.get("fit", 0) >= 2: maxmm = min(maxmm, 55)
-    if a.get("image_full"): maxmm = 999                 # Kundenwunsch: Bild auf volle Spaltenbreite (geringere Auflösung akzeptiert)
-    if maxmm < 60: print(f"WARNUNG: Bild {a['image']} nur {maxmm:.0f} mm druckfähig")
+    maxmm = 999                                         # Kundenwunsch 14.12.: Bilder immer bündig mit der Textspalte (alle >= 150 dpi)
+    if px / 81 * 25.4 < 150: print(f"WARNUNG: Bild {a['image']} auf Spaltenbreite nur {px/81*25.4:.0f} dpi")
     cap = E(a.get("image_caption", "")); cr = E(a.get("image_credit", ""))
-    return (f'<figure class="fig"><img src="assets/bilder/{a["image"]}" style="max-width:{maxmm:.1f}mm">'
+    st = "width:100%;height:46mm;object-fit:cover" if a.get("fit", 0) >= 2 else f"max-width:{maxmm:.1f}mm"   # Einpassung: Bild bündig, aber flacher beschnitten
+    return (f'<figure class="fig"><img src="assets/bilder/{a["image"]}" style="{st}">'
             f'<figcaption>{cap}{" · Foto: " + cr if cr else ""}</figcaption></figure>')
 
 def norm(s):
@@ -206,7 +205,7 @@ def art_bild(a, i):
     cr = E(a.get("image_credit", ""))
     return f'''<section class="bleed g-light bildop" id="a{i}"><span class="mk">@@A{i}@@</span>
 {medlogo(a)}<div class="t"><div class="h1">{E(a["title"])}</div><div class="intro">{E(a["teaser"])}</div>
-<div class="by">{a["d"]:%d.%m.%Y}<i>|</i><b>{E(a.get("author",""))}</b></div></div>
+<div class="by">{a["d"]:%d.%m.%Y}{"" if a.get("author","–") in ("", "–") else f'<i>|</i><b>{E(a["author"])}</b>'}</div></div>
 <div class="lead"><p class="dc">{E(lead)}</p></div>
 <div class="hero" style="background-image:url(assets/bilder/{a["hero"]})"></div>
 <div class="cap">{E(a.get("image_caption",""))}{" · Foto: " + cr if cr else ""}</div></section>
