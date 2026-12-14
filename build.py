@@ -294,6 +294,9 @@ def render(htmlstr, pdf):
         pg.evaluate(PAGINATE_JS, 238*MM)
         over = pg.evaluate("""[...document.querySelectorAll('.bleed')].filter(s=>!s.classList.contains('cover')).filter(s=>s.querySelector('.main,.t')&&[...s.querySelectorAll('.main')].some(m=>m.scrollHeight>m.clientHeight+2)||s.scrollHeight>s.clientHeight+2).map(s=>s.id||s.className)""")
         if over: print("WARNUNG Überlauf:", over)
+        if DRUCK:                                   # Druck (PDF/X-3): Transparenzen → deckende CMYK-Mischfarben
+            sys.path.insert(0, str(ROOT/"_werkzeuge")); import deckend, druckfarben
+            deckend.anwenden(pg); druckfarben.save(str(pdf) + ".farben.json")
         pg.pdf(path=str(pdf), prefer_css_page_size=True, print_background=True)
         b.close()
 
