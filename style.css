@@ -187,7 +187,7 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .bildop .lead{position:absolute;left:20mm;right:20mm;top:112mm;columns:2;column-gap:8mm;text-align:justify}
 .bildop .lead .dc::first-letter{float:left;font-weight:600;font-size:39pt;line-height:.82;color:var(--indigo);margin:.9mm 2mm 0 0}
 .bildop .hero{position:absolute;left:0;right:0;bottom:0;height:150mm;background-size:cover;background-position:center 30%}
-.bildop .cap{position:absolute;right:6mm;bottom:3mm;font-size:6pt;color:#fff;text-shadow:0 0 2mm rgba(0,0,0,.6)}
+.bildop .cap{position:absolute;right:9mm;bottom:7mm;font-size:6pt;color:#fff;text-shadow:0 0 2mm rgba(0,0,0,.6)}
 
 /* Medienlogo: zentriert zwischen zwei Linien (wie 2025, kleiner) */
 .medlogo{display:flex;align-items:center;gap:6mm;margin-bottom:6mm}
@@ -250,3 +250,4 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .meta .qmini .qr path,.meta .qmini .qr rect:not(.bg),.closing .sub .qr path{fill:var(--dunkel)!important}
 .orig .qr{width:25mm;height:25mm}
 .meta .qmini .qr{width:20mm;height:20mm;padding:1.4mm}
+.vakat{background:var(--hell)}   /* Leerseite am Ende der Druckfassung */

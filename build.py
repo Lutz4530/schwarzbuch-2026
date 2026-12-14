@@ -265,6 +265,7 @@ def build_html(arts, pages):
         parts.append(h.replace('<section class="flow', f'<section style="page:p{i}" class="flow'))
     parts.append(f"<style>{runheads(seq)}</style>")
     parts.append(closing())
+    if DRUCK: parts.append('<section class="bleed vakat"></section>')   # Vakatseite: gerade Seitenzahl für den Druck
     return f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Schwarzbuch 2026</title><link rel="stylesheet" href="style.css"></head><body>{"".join(parts)}</body></html>'
 
 MM = 96/25.4

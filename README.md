@@ -30,6 +30,8 @@ pip install pillow qrcode pypdf playwright fonttools skia-pathops
 python3 build.py schwarz                                   # Bildschirmfassung (Anrede gesetzt)
 python3 build.py <schwarz|chrzanowski|vorstand> --druck --out=druck_a4_<v>.pdf   # Druckfassung, Anrede/Unterschrift frei für Handschrift
 python3 _werkzeuge/beschnitt.py druck_a4_<v>.pdf Schwarzbuch_2026_Druck_3mm_<v>.pdf   # 216 × 303 mm, TrimBox A4
+python3 _werkzeuge/cmyk.py Schwarzbuch_2026_Druck_3mm_<v>.pdf Schwarzbuch_2026_Druck_PDFX4_<v>.pdf   # CMYK ISO Coated v2 300 %, PDF/X-4 (Sprintout)
+python3 _werkzeuge/druckcheck.py Schwarzbuch_2026_Druck_PDFX4_<v>.pdf                         # RGB-Reste, Boxen, Schriften, TAC
 python3 _werkzeuge/webpdf.py Schwarzbuch_2026.pdf buch/Schwarzbuch_2026_Webversion.pdf  # ~5 MB, Links bleiben
 ./make_site.sh                                              # Website inkl. Buch-Download
 ```

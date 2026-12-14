@@ -17,6 +17,30 @@ import pikepdf
 from pikepdf import Pdf, Name, Dictionary, Array
 
 src, dst = sys.argv[1], sys.argv[2]
+
+# 0) Vollflächen-Seiten entzerren: Chrome verkleinert Seiten mit "page:bleed" (Shrink-to-fit, ca. 98,8 %),
+#    dadurch bleibt unten/rechts ein heller Streifen stehen. Skalierung aus dem Seiteninhalt lesen
+#    ("X 0 0 X 0 0 cm", Normalwert 3.125) und die Seite verlustfrei als Vektor um die linke obere Ecke zurückskalieren.
+import re as _re
+def _entzerren(path):
+    pdf0 = Pdf.open(path); fixed = []
+    for i, pg in enumerate(pdf0.pages):
+        s = b"".join(c.read_bytes() for c in (pg.obj.Contents if isinstance(pg.obj.Contents, Array) else [pg.obj.Contents])).decode("latin1")
+        sc = [float(x) for x in _re.findall(r"^([\d.]+) 0 0 \1 0 0 cm", s, _re.M)]
+        sc = [x for x in sc if abs(x - 3.125) > 1e-3]
+        if not sc: continue
+        k = 3.125 / min(sc)
+        mb = [float(x) for x in pg.mediabox]; H = mb[3]
+        raw = s.encode("latin1")                                   # Inhalt kopieren (as_form_xobject teilt den Stream, der gleich ersetzt wird)
+        form = pdf0.make_stream(raw); form.Type = Name.XObject; form.Subtype = Name.Form
+        form.BBox = Array(mb); form.Resources = pg.obj.Resources
+        pg.obj.Resources = Dictionary(XObject=Dictionary(E0=form))
+        pg.obj.Contents = pdf0.make_stream(f"q {k:.6f} 0 0 {k:.6f} 0 {H - k*H:.4f} cm /E0 Do Q".encode())
+        fixed.append((i + 1, round(k, 4)))
+    t = Path(tempfile.mkdtemp()) / "entzerrt.pdf"; pdf0.save(t)
+    print(f"Entzerrt: {len(fixed)} Seiten {fixed[:3]}…" if fixed else "Entzerrt: keine Seiten")
+    return str(t)
+src = _entzerren(src)
 MM = next((float(a.split("=")[1]) for a in sys.argv if a.startswith("--mm=")), 3.0)
 B = MM * 72 / 25.4                       # Beschnitt in pt
 DPI = 300
