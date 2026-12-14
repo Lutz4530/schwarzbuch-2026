@@ -96,8 +96,14 @@ def has_url(a): return str(a.get("url", "")).startswith("http")
 def orig(a, full=False):
     if not has_url(a):    # Print-/E-Paper-Artikel ohne Online-Fassung: kein QR-Code
         return (f'<div class="orig"><img class="th" src="assets/{a["thumb"]}">'
-                f'<div class="tx"><b>Originalartikel · {E(a["medium"])}</b>Erschienen in der Print- bzw. E-Paper-Ausgabe.</div></div>')
-    link = f'<a href="{E(a["url"])}">{E(a["url"])}</a>' if full else "Scannen und den Artikel im Original lesen."
+                f'<div class="tx"><b>Originalartikel · {E(a["medium"])}</b>{E(a.get("source_note") or "Erschienen in der Print- bzw. E-Paper-Ausgabe.")}</div></div>')
+    u = a["url"]; L = len(u)      # Link möglichst einzeilig; sehr lange Links ausgewogen auf zwei Zeilen
+    if L <= 100: fs, txt = "", E(u)
+    elif L <= 152: fs, txt = f' style="font-size:{6.5*100/L:.2f}pt"', E(u)
+    else:
+        cut = min((i for i, c in enumerate(u) if c in "/-" and 0.35*L < i < 0.65*L), key=lambda i: abs(i - L/2), default=L//2) + 1
+        fs, txt = ' style="font-size:5.6pt;word-break:normal"', E(u[:cut]) + "<br>" + E(u[cut:])
+    link = f'<a href="{E(u)}"{fs}>{txt}</a>' if full else "Scannen und den Artikel im Original lesen."
     return (f'<div class="orig"><div class="qr">{qr(a["url"])}</div>'
             f'<img class="th" src="assets/{a["thumb"]}">'
             f'<div class="tx"><b>Originalartikel · {E(a["medium"])}</b>{link}</div></div>')
@@ -213,7 +219,9 @@ def art_standard(a, i):
 
 def meta_mini(a):
     """Kurze Artikel: Original-QR in der Meta-Zeile statt Link-Box am Ende (spart die Restseite)."""
-    if not has_url(a): return meta_html(a)
+    if not has_url(a):
+        note = E(a.get("source_note") or "Erschienen in der Print- bzw. E-Paper-Ausgabe.")
+        return meta_html(a).replace("</div></div>", f'</div><div class="qmini qnote"><span>Originalartikel<br>{note}</span></div></div>', 1)
     return meta_html(a).replace("</div></div>", f'</div><div class="qmini"><div class="qr">{qr(a["url"])}</div><span>Original<br>scannen</span></div></div>', 1)
 
 def art_kompakt(a, i, pages):

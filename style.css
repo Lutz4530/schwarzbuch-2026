@@ -242,3 +242,5 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .pq q{text-indent:0}
 .pq cite{text-align:right}
 .vw .hand .hint{font:400 8pt Outfit;font-style:normal;letter-spacing:.04em;color:var(--grau)}
+.meta .qnote span{letter-spacing:.08em;text-transform:none;font-size:7pt;max-width:42mm;text-align:right}
+.chapter + .flow.std{position:relative}.chapter + .flow.std::before{content:"";position:absolute;left:-2mm;right:-2mm;top:-2px;height:5px;background:var(--hell);z-index:5}
