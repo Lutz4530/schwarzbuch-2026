@@ -12,6 +12,12 @@ src, dst = sys.argv[1], sys.argv[2]
 PPI = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--ppi=")), 150)
 Q = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--q=")), 78)
 
+# Vollflächen-Seiten auf 100 % (sonst heller Rand unten/rechts – siehe entzerren.py)
+import tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent)); from entzerren import entzerren
+_t = Path(tempfile.mkdtemp()) / "entzerrt.pdf"; entzerren(src, str(_t)); src = str(_t)
+
 # effektive Auflösung je Bildobjekt (höchster Wert, falls mehrfach verwendet)
 ppi = {}
 for l in subprocess.run(["pdfimages", "-list", src], capture_output=True, text=True).stdout.splitlines()[2:]:
