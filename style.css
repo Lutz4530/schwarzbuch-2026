@@ -249,4 +249,4 @@ body{font-family:Outfit,sans-serif;font-weight:300;color:var(--dunkel);font-size
 .orig .qr path,.orig .qr rect:not(.bg),.feat .orig .qr path,.feat .orig .qr rect:not(.bg),.kmp .orig .qr path,
 .meta .qmini .qr path,.meta .qmini .qr rect:not(.bg),.closing .sub .qr path{fill:var(--dunkel)!important}
 .orig .qr{width:25mm;height:25mm}
-.meta .qmini .qr{width:22mm;height:22mm;padding:1.5mm}
+.meta .qmini .qr{width:20mm;height:20mm;padding:1.4mm}
