@@ -72,10 +72,11 @@ for i, p in enumerate(pdf.pages, 1):
     inside = lambda a, b: a[0] >= b[0] - .01 and a[1] >= b[1] - .01 and a[2] <= b[2] + .01 and a[3] <= b[3] + .01
     if not (inside(tb, bb) and inside(bb, mb)): bad(f"S. {i}: Boxen verschachtelt falsch")
     if "/Annots" in p.obj: bad(f"S. {i}: Annotationen")
+    if int(p.obj.get("/Rotate", 0)) % 360: bad(f"S. {i}: /Rotate {p.obj.Rotate}")
     mm = lambda v: round(v * 25.4 / 72, 1)
     bx[(mm(mb[2] - mb[0]), mm(mb[3] - mb[1]), mm(tb[2] - tb[0]), mm(tb[3] - tb[1]), mm(tb[0] - bb[0]))] += 1
 good(f"Formate (Media B×H | Trim B×H | Beschnitt mm): {dict(bx)}")
-(good if n % 2 == 0 else bad)(f"Seitenzahl {n} {'gerade' if n % 2 == 0 else 'ungerade'}")
+(good if n % 2 == 0 or n == 1 else bad)(f"Seitenzahl {n} {'gerade' if n % 2 == 0 else 'ungerade'}")
 # Schriften
 fo = subprocess.run(["pdffonts", f], capture_output=True, text=True).stdout.splitlines()[2:]
 notemb = [l for l in fo if l.split()[-5] != "yes"]

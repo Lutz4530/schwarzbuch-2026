@@ -327,6 +327,6 @@ subprocess.run(["gs", "-q", "-dPDFX", "-dBATCH", "-dNOPAUSE", "-dNOSAFER", "-sDE
     "-dPassThroughJPEGImages=true", "-dAutoFilterColorImages=false", "-dColorImageFilter=/FlateEncode",
     "-dAutoFilterGrayImages=false", "-dGrayImageFilter=/FlateEncode",
     "-dDownsampleColorImages=false", "-dDownsampleGrayImages=false", "-dDownsampleMonoImages=false",
-    "-dEmbedAllFonts=true", "-dSubsetFonts=true", "-dDetectDuplicateImages=true", f"-sOutputFile={dst}",
+    "-dEmbedAllFonts=true", "-dSubsetFonts=true", "-dDetectDuplicateImages=true", "-dAutoRotatePages=/None", f"-sOutputFile={dst}",
     "-f", str(pdfx), str(TMP / "flach.pdf")], check=True)
 log("4) PDF/X-3 →", dst)
