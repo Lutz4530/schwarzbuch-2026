@@ -88,7 +88,7 @@ def medlogo(a):
         if not dst.exists():
             im = Image.open(f); im.thumbnail((480, 140)); im.save(dst, optimize=True)
         own = Image.open(f).mode != "RGBA"
-        return f'<img class="ml{" own" if own else ""}" src="assets/medien/{f.name}" alt="{E(a["medium"])}">'
+        return f'<img class="ml{" own" if own else ""}" src="assets/medien/{f.name}" alt="{E(a["medium"])}" loading="lazy" decoding="async">'
     return f'<span class="ml txt">{E(a["medium"])}</span>'
 
 def sparten():
@@ -126,7 +126,7 @@ def body(a):
 
 def figure(a, name, cls=""):
     cap = E(a.get("image_caption", "")); cr = E(a.get("image_credit", ""))
-    return (f'<figure class="{cls}"><img src="{img(name)}" alt="{cap}">'
+    return (f'<figure class="{cls}"><img src="{img(name)}" alt="{cap}" loading="lazy" decoding="async">'
             f'<figcaption>{cap}{" · Foto: " + cr if cr else ""}</figcaption></figure>')
 
 def reader(a):
@@ -175,7 +175,7 @@ for a in seq: by.setdefault(a["d"].month, []).append(a)
 def month(m, lst):
     medien = sorted({a["medium"] for a in lst})
     preview = " · ".join(medien[:5]) + (f" · +{len(medien)-5}" if len(medien) > 5 else "")
-    return f'''<section class="month" id="m{m:02d}" data-m="{m}">
+    return f'''<section class="month shut" id="m{m:02d}" data-m="{m}">
 <button class="mh" aria-expanded="false" aria-controls="p{m:02d}">
   <span class="no">{m:02d}</span><span class="nm">{MONATE[m-1]}</span>
   <span class="inf"><b>{len(lst)} {"Artikel"}</b><small>{E(preview)}</small></span><span class="pm" aria-hidden="true"></span>
@@ -219,7 +219,7 @@ page = f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Die Schwarz Gruppe im Medienjahr 2026 · Christ &amp; Company</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#3B45F2"><meta name="format-detection" content="telephone=no"><link rel="stylesheet" href="web.css">
-<noscript><style>.mp{{grid-template-rows:1fr!important}}.card{{opacity:1!important;transform:none!important}}.btn.read,.tc{{display:none!important}}</style></noscript></head>
+<noscript><style>.mp{{grid-template-rows:1fr!important}}.month.shut .mpi{{display:block!important}}.card{{opacity:1!important;transform:none!important}}.btn.read,.tc{{display:none!important}}</style></noscript></head>
 <body>
 <header class="top"><a class="brand" href="#start" aria-label="Christ &amp; Company">{LOGO}</a>
 <nav class="mnav" aria-label="Monate">{nav}</nav></header>
@@ -245,7 +245,7 @@ page = f'''<!DOCTYPE html>
 <p>Ein Jahr voller Bewegung – und voller Geschichten, die erzählt werden wollten. Wir danken der Schwarz Gruppe und allen, die daran mitgewirkt haben, für das Vertrauen, den offenen Austausch und die Möglichkeit, diesen Weg kommunikativ zu begleiten. Wir freuen uns auf alles, was 2027 bringt.</p>
 <a class="fl" href="https://christ-company.com/" target="_blank" rel="noopener" aria-label="Christ &amp; Company Website">{LOGO}</a>
 <address>Christ &amp; Company GmbH &amp; Co. KG · Kurfürstendamm 212 · 10719 Berlin · <a href="https://christ-company.com/" target="_blank" rel="noopener">christ-company.com</a></address>
-<p class="ver">Version {VERSION} · Stand {STAND}</p>
+<p class="ver">Version {VERSION} · Stand {STAND.replace(" Uhr", "&nbsp;Uhr")}</p>
 </div></footer>
 
 <div class="reader" id="reader" aria-hidden="true"><div class="rbar"><button class="rx" aria-label="schließen">✕</button>

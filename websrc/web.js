@@ -5,18 +5,23 @@
   const hh = () => top.offsetHeight;
 
   /* ---------- Akkordeon ---------- */
+  // Zugeklappte Monate komplett ausblenden (.shut), damit Mobilgeräte die Kartenbilder erst beim Aufklappen laden
+  function shut(m) { m.classList.remove("open"); $(".mh", m).setAttribute("aria-expanded", "false");
+    clearTimeout(m._t); m._t = setTimeout(() => { if (!m.classList.contains("open")) m.classList.add("shut"); }, 650); }
+  function unshut(m) { clearTimeout(m._t); if (m.classList.contains("shut")) { m.classList.remove("shut"); void m.offsetHeight; } }
+  months.forEach(m => { if (!m.classList.contains("open")) m.classList.add("shut"); });
   function openMonth(sec, scroll = true) {
     const wasOpen = sec.classList.contains("open");
     // Höhe der oberhalb zuklappenden Monate abziehen, sonst landet der Scroll zu weit unten
     let shift = 0;
     months.forEach(m => { if (m !== sec && m.classList.contains("open") && m.compareDocumentPosition(sec) & 4) shift += $(".mp", m).offsetHeight; });
-    months.forEach(m => { if (m !== sec) { m.classList.remove("open"); $(".mh", m).setAttribute("aria-expanded", "false"); } });
-    sec.classList.add("open"); $(".mh", sec).setAttribute("aria-expanded", "true");
+    months.forEach(m => { if (m !== sec && m.classList.contains("open")) shut(m); });
+    unshut(sec); sec.classList.add("open"); $(".mh", sec).setAttribute("aria-expanded", "true");
     updateTrack($(".track", sec));
     if (scroll) window.scrollTo({ top: sec.getBoundingClientRect().top + scrollY - shift - hh() + 1, behavior: "smooth" });
   }
   months.forEach(sec => $(".mh", sec).addEventListener("click", () => {
-    if (sec.classList.contains("open")) { sec.classList.remove("open"); $(".mh", sec).setAttribute("aria-expanded", "false"); }
+    if (sec.classList.contains("open")) shut(sec);
     else openMonth(sec);
   }));
   navLinks.forEach(a => a.addEventListener("click", e => {
